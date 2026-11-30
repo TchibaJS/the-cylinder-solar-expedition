@@ -161,13 +161,21 @@ function drawMoons(p,panel){
   const heading=el('div','moon-library-heading');heading.append(el('h2','',language.value==='fr'?'Explorer les lunes':'Explore moons'),el('span','moon-count',String(moons.length)));library.append(heading);
   const search=el('input','moon-search');search.type='search';search.placeholder=language.value==='fr'?'Rechercher une lune':'Search moons';search.setAttribute('aria-label',search.placeholder);if(moons.length>8)library.append(search);
   const list=el('div','moon-list');
-  for(const m of moons){const btn=el('button','moon-entry'+(m===chosenMoon?' selected':''),m.name);btn.type='button';btn.onclick=()=>{learningAudio=null;chosenMoon=m;render();playAudio()};list.append(btn)}
-  search.oninput=()=>{const query=search.value.trim().toLocaleLowerCase();for(const btn of list.children)btn.hidden=!btn.textContent.toLocaleLowerCase().includes(query)};
-  library.append(list);panel.append(library);
+  const pageControls=el('div','moon-library-pages');
+  const previous=el('button','moon-library-page-button',language.value==='fr'?'Précédent':'Previous');previous.type='button';
+  const pageLabel=el('span','moon-library-page-label');
+  const next=el('button','moon-library-page-button',language.value==='fr'?'Suivant':'Next');next.type='button';
+  let page=0;
+  const entries=moons.map(m=>{const btn=el('button','moon-entry'+(m===chosenMoon?' selected':''),m.name);btn.type='button';btn.onclick=()=>{learningAudio=null;chosenMoon=m;render();playAudio()};return btn});
+  const updatePage=()=>{const query=search.value.trim().toLocaleLowerCase();const matches=entries.filter(btn=>btn.textContent.toLocaleLowerCase().includes(query));const pageCount=Math.max(1,Math.ceil(matches.length/8));page=Math.min(page,pageCount-1);list.replaceChildren(...matches.slice(page*8,(page+1)*8));pageLabel.textContent=`${page+1} / ${pageCount}`;previous.disabled=page===0;next.disabled=page>=pageCount-1;pageControls.hidden=pageCount===1};
+  previous.onclick=()=>{page--;updatePage()};next.onclick=()=>{page++;updatePage()};
+  search.oninput=()=>{page=0;updatePage()};
+  pageControls.append(previous,pageLabel,next);library.append(list,pageControls);panel.append(library);updatePage();
 }
 let orbitGeometry=null;
-function render(){orbitGeometry=null;scene.replaceChildren();document.body.classList.toggle('detail-active',selected>=0||craftTopic!==null);if(!ambient.childElementCount)addAmbientCraft();updateControls();updateCraftLabels();if(craftTopic)craftDetail();else if(selected<0)overview();else detail()}
-window.addEventListener('resize',()=>{orbitGeometry=null;updateProjectionScale()});
+function fitDetailPanel(){const panel=scene.querySelector('.planet-panel');if(!panel)return;panel.classList.remove('panel-compact','panel-dense');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-compact');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-dense')}
+function render(){orbitGeometry=null;scene.replaceChildren();document.body.classList.toggle('detail-active',selected>=0||craftTopic!==null);if(!ambient.childElementCount)addAmbientCraft();updateControls();updateCraftLabels();if(craftTopic)craftDetail();else if(selected<0)overview();else detail();requestAnimationFrame(fitDetailPanel)}
+window.addEventListener('resize',()=>{orbitGeometry=null;updateProjectionScale();requestAnimationFrame(fitDetailPanel)});
 language.onchange=()=>{learningAudio=craftTopic?(craftSection===null?`craft-intro-${craftTopic}`:`craft-${craftTopic}-${craftSection}`):null;render();playAudio()};voice.onchange=playAudio;sound.onclick=()=>{narrationOn=!narrationOn;updateControls();if(narrationOn)playAudio();else stopAudio()};replay.onclick=()=>{if(!narrationOn){narrationOn=true;updateControls()}playAudio()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&craftTopic){closeCraft()}else if(e.key==='Escape'&&selected>=0){learningAudio=null;selected=-1;stopAudio();render()}else if(e.key==='ArrowRight'&&selected>=0&&!craftTopic){select((selected+1)%catalog.length)}else if(e.key==='ArrowLeft'&&selected>=0&&!craftTopic){select((selected+catalog.length-1)%catalog.length)}});
 let astronautX=null,astronautY=null,lastFrameTime=0,astronautLayout=null;
 function animate(time){

@@ -77,7 +77,11 @@ body.preview .astronaut{width:clamp(68px,10vw,130px)}
 .moon-info .eyebrow{font-size:.7em}
 .planet-panel .moon-info p{margin:.25em 0;font-size:.85em}
 .moon-search{display:block;width:100%;padding:.45em .6em;margin:.5em 0;background:#091c2e;border:1px solid #8ecfff88;border-radius:5px;color:#fff;font:inherit}
-.moon-list{max-height:20vh;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
+.moon-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em}
+.moon-library-pages{display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-top:.65em;color:#bfe5f3;font-size:.82em}
+.moon-library-pages[hidden]{display:none}
+.moon-library-page-button{padding:.3em .55em;border:1px solid #8ecfff88;border-radius:5px;background:#12364a;color:#fff;font:inherit;cursor:pointer}
+.moon-library-page-button:disabled{opacity:.4;cursor:default}
 .moon-entry{padding:.4em .5em;text-align:left;background:#10283d;color:#edf7ff;border:1px solid #8ecfff55;border-radius:4px;font:inherit}
 .moon-entry:hover,.moon-entry.selected{background:#24577b;border-color:#bde9ff}
 .moon-entry[hidden]{display:none}
@@ -96,7 +100,7 @@ body.preview .overview-sub{left:20%;top:20%;width:60%;font-size:clamp(12px,1.2vw
 body.preview .world{gap:5px;min-width:0;width:12.5%;padding:4px}
 body.preview .world-label{font-size:clamp(13px,1.25vw,19px)}
 body.preview .focus-globe{left:28%;top:44%;width:clamp(110px,22vw,300px);height:clamp(110px,22vw,300px)}
-body.preview .planet-panel{left:55%;top:19%;width:min(28vw,520px);max-width:42vw;height:65%;padding:clamp(10px,1.3vw,20px);border-radius:8px;overflow:auto}
+body.preview .planet-panel{left:55%;top:4%;width:min(28vw,520px);max-width:42vw;height:max-content;max-height:84%;padding:clamp(10px,1.3vw,20px);border-radius:8px;overflow-y:auto}
 body.preview .planet-panel h1{font-size:clamp(19px,2.1vw,32px);margin:0 0 8px}
 body.preview .planet-panel p{font-size:clamp(12px,1.25vw,18px);line-height:1.4;margin:7px 0}
 body.preview .planet-panel .facts{font-size:clamp(11px,1.1vw,15px)}
@@ -129,7 +133,7 @@ body.cylinder .astronaut{width:150px}
 body.preview.detail-active .astronaut{width:clamp(65px,7vw,105px);opacity:.68}
 body.cylinder.detail-active .astronaut{width:130px;opacity:.68}
 body.cylinder .focus-globe{left:43%;top:49%;width:52vh;height:52vh;transform:scaleX(var(--projection-x)) translate(-50%,-50%)}
-body.cylinder .planet-panel{left:51%;top:17%;width:900px;max-width:47vw;height:62vh;padding:22px 28px;border-radius:10px;overflow:auto;transform:scaleX(var(--projection-x));transform-origin:left center}
+body.cylinder .planet-panel{left:51%;top:3%;width:900px;max-width:47vw;height:max-content;max-height:85%;padding:22px 28px;border-radius:10px;overflow-y:auto;transform:scaleX(var(--projection-x));transform-origin:left center}
 body.cylinder .planet-panel h1{font-size:32px;margin:0 0 16px}
 body.cylinder .planet-panel p{font-size:22px;line-height:1.4;margin:12px 0}
 body.cylinder .planet-panel .facts{font-size:19px}
@@ -148,7 +152,7 @@ body.cylinder .moon .rock{width:28px;height:28px}
 body.cylinder .moon-page{left:38%;top:87%;width:10%;font-size:18px}
 body.cylinder .moon-page button{font-size:18px;padding:7px 10px}
 body.cylinder .moon-note{left:38%;top:92%;width:14%;font-size:18px}
-body.cylinder .moon-list{max-height:25vh}
+body.cylinder .moon-library-pages{font-size:18px}
 body.cylinder .moon-entry{font-size:18px}
 body.cylinder #status{right:1%;bottom:2%;font-size:17px}
 /* Field-guide presentation shared by the desktop and cylinder layouts. */
@@ -195,8 +199,8 @@ body.preview .planet-panel:before{margin:-10px 0 14px}
 body.cylinder .planet-panel:before{margin:-22px 0 22px}
 .action.back{min-width:0;width:clamp(130px,8vw,220px);transform:translateX(-50%)}
 .action.back:hover,.action.back:focus-visible{transform:translate(-50%,-2px)}
-body.preview .back{left:69%;width:152px;min-width:0;min-height:40px;padding:7px 12px}
-body.cylinder .back{left:51%;width:220px;min-width:0;min-height:48px;transform:scaleX(var(--projection-x));transform-origin:left center}
+body.preview .back{left:69%;top:91%;width:152px;min-width:0;min-height:40px;padding:7px 12px}
+body.cylinder .back{left:51%;top:91%;width:220px;min-width:0;min-height:48px;transform:scaleX(var(--projection-x));transform-origin:left center}
 body.cylinder .back:hover,body.cylinder .back:focus-visible{transform:scaleX(var(--projection-x)) translateY(-2px)}
 /* Match the overview typography and labels to the field guide. */
 .overview-heading{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.06em;color:#f8f2e7;text-shadow:0 3px 18px #000,0 0 28px #c9a66d40}
@@ -261,3 +265,14 @@ body.cylinder .craft-photo{height:230px}
 body.cylinder .craft-caption{font-size:17px}
 .craft-sources{margin-top:.8em;padding-top:.5em;border-top:1px solid #8ecfff55}
 body.cylinder .craft-focus{left:43%;top:49%;width:52vh;height:52vh;transform:scaleX(var(--projection-x)) translate(-50%,-50%)}
+/* Use vertical space first; tighten only panels whose selected content would overflow. */
+.planet-panel.panel-compact{padding-top:.7em;padding-bottom:.7em}
+.planet-panel.panel-compact p{margin:.35em 0;line-height:1.3}
+.planet-panel.panel-compact .moon-library,.planet-panel.panel-compact .craft-gallery{margin-top:.55em}
+.planet-panel.panel-compact .craft-tabs{margin:.45em 0;gap:.3em}
+.planet-panel.panel-dense p{line-height:1.22;margin:.22em 0}
+.planet-panel.panel-dense .source-notes{margin:.35em 0;padding:.35em .55em}
+.planet-panel.panel-dense .craft-gallery{gap:.35em;margin:.35em 0}
+.planet-panel.panel-dense .craft-photo{height:110px}
+.planet-panel.panel-dense .craft-caption{padding:.25em .4em}
+body.cylinder .planet-panel.panel-dense .craft-photo{height:145px}

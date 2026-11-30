@@ -1,6 +1,6 @@
 # The Solar Expedition — cylinder web atlas
 
-**Current project release: v30 (30 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v30.html` and `The SolarExpedition_v30.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
+**Current project release: v31 (30 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v31.html` and `The SolarExpedition_v31.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
 
 ## What visitors can do
 
@@ -28,11 +28,13 @@ The Igloo WebView has been tested as a flat panorama at about **10876 × 999 pix
 
 **v30 background restoration:** the earlier tiled star background is back. The website requests `styles.css?v=30` so the restored image reaches browsers that cached the trial stylesheet. Update this query version whenever `styles.css` changes in a future release.
 
+**v31 detail panels:** planet, moon, and learning panels grow downward to show their selected information while keeping their narrow width cap. The moon library shows eight names per page and remains searchable. Long content tightens spacing before any fallback scrolling. The website requests `app.js?v=31` and `styles.css?v=31`.
+
 ## Publish and refresh
 
-The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v30` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
+The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v31` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
 
-For an offline handoff, use `The SolarExpedition_v30.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
+For an offline handoff, use `The SolarExpedition_v31.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
 
 ## Main files and sources
 
@@ -44,3 +46,4 @@ For an offline handoff, use `The SolarExpedition_v30.html` from the parent folde
 - `audio/narration/`: 1,467 narration clips. The hosted page requests clips as needed; the standalone HTML embeds them all.
 
 Planet measurements and summaries, moon catalogue records, image provenance, and their limits are described in the parent `NASA_SOURCES.md`. The narration generation workflow is in `NARRATION.md`. French text is a translation of the sourced English material. External NASA links require an internet connection; the core exhibit and local audio do not.
+
