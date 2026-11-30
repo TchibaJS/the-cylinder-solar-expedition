@@ -19,6 +19,7 @@ window.atlasLanguage=()=>language.value;
 window.narratorAudio=audio;
 const colors=['#bbb6ad','#eed2a3','#5fb7ff','#cf7756','#d8b899','#e0d0aa','#a2eef0','#6485ee'];
 const sizes=[3.5,5.1,5.4,4.2,7.1,6.4,5.7,5.5];
+const spinCycles={Mercury:[53,-7],Venus:[61,-19],Earth:[67,-31],Mars:[73,-43],Jupiter:[79,-11],Saturn:[83,-29],Uranus:[89,-47],Neptune:[97,-59]};
 let catalog=[];let selected=-1;let chosenMoon=null;let narrationOn=true;let learningAudio=null;let craftTopic=null;let craftSection=null;
 const discoveries={
   Mercury:{en:['A cratered world','Mercury’s rocky surface preserves many impact craters.'],fr:['Un monde cratérisé','La surface rocheuse de Mercure conserve de nombreux cratères d’impact.']},
@@ -37,7 +38,7 @@ function sourceLink(label,url){const a=el('a','source-link');a.href=url;a.target
 function t(key){return labels[language.value][key]}
 function nameOf(p){return language.value==='fr'?p.frenchName:p.name}
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node}
-function globe(p,size){const node=el('span','globe');node.style.setProperty('--texture',`url("assets/display/${p.name}.jpg")`);node.style.setProperty('--diameter',size);node.style.setProperty('--glow',colors[catalog.indexOf(p)]+'77');if(p.name!=='Saturn'&&p.name!=='Uranus')return node;const system=el('span','ring-system '+p.name.toLowerCase());system.style.setProperty('--diameter',size);system.append(el('span','ring-art ring-back'),node,el('span','ring-art ring-front'));return system}
+function globe(p,size){const node=el('span','globe');node.style.setProperty('--texture',`url("assets/display/${p.name}.jpg")`);node.style.setProperty('--diameter',size);node.style.setProperty('--glow',colors[catalog.indexOf(p)]+'77');const [period,offset]=spinCycles[p.name]||[55,0];node.style.setProperty('--spin-period',`${period}s`);node.style.setProperty('--spin-offset',`${offset}s`);if(p.name!=='Saturn'&&p.name!=='Uranus')return node;const system=el('span','ring-system '+p.name.toLowerCase());system.style.setProperty('--diameter',size);system.append(el('span','ring-art ring-back'),node,el('span','ring-art ring-front'));return system}
 function moonAsset(m){return typeof assetUrl==='function'?assetUrl(m.image.slice(7)):m.image}
 function moonVisual(m){const wrap=el('div','moon-closeup'+(m.image?' has-image':''));if(m.mappedSurface){const globe=el('span','globe moon-mapped-globe');globe.style.setProperty('--diameter','100%');globe.style.setProperty('--texture',`url("${moonAsset(m)}")`);globe.style.setProperty('--glow','#b4c9dd77');wrap.append(globe)}else if(m.image){const img=el('img','moon-portrait');img.src=moonAsset(m);img.alt=(language.value==='fr'?'Image NASA de ':'NASA image of ')+m.name;img.style.maxWidth=`${m.imageWidth}px`;img.style.maxHeight=`${m.imageHeight}px`;wrap.append(img)}else{wrap.append(el('div','moon-neutral'));wrap.setAttribute('aria-label',language.value==='fr'?'Modèle neutre sans image vérifiée':'Neutral model; no verified image')}return wrap}
 let audioQueue=[];
@@ -121,7 +122,7 @@ function craftDetail(){
 function detail(){
   const p=catalog[selected];
   surroundingWorlds();
-  const focus=el('div','focus-globe');focus.append(chosenMoon?moonVisual(chosenMoon):globe(p,'100%'));scene.append(focus);
+  const focus=el('div','focus-globe'+(!chosenMoon&&(p.name==='Saturn'||p.name==='Uranus')?' ring-focus':''));focus.append(chosenMoon?moonVisual(chosenMoon):globe(p,'100%'));scene.append(focus);
   const panel=el('article','planet-panel '+(chosenMoon?'moon-detail':'planet-detail'));
   if(chosenMoon){
     const m=chosenMoon;
@@ -173,8 +174,10 @@ function drawMoons(p,panel){
   pageControls.append(previous,pageLabel,next);library.append(list,pageControls);panel.append(library);updatePage();
 }
 let orbitGeometry=null;
-function fitDetailPanel(){const panel=scene.querySelector('.planet-panel');if(!panel)return;panel.classList.remove('panel-compact','panel-dense');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-compact');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-dense')}
-function render(){orbitGeometry=null;scene.replaceChildren();document.body.classList.toggle('detail-active',selected>=0||craftTopic!==null);if(!ambient.childElementCount)addAmbientCraft();updateControls();updateCraftLabels();if(craftTopic)craftDetail();else if(selected<0)overview();else detail();requestAnimationFrame(fitDetailPanel)}
+function positionBackButton(){const panel=scene.querySelector('.planet-panel'),button=scene.querySelector('.back');if(!panel||!button)return;const panelBox=panel.getBoundingClientRect(),canvasBox=document.querySelector('#panorama').getBoundingClientRect();button.style.left=`${panelBox.left+panelBox.width/2-canvasBox.left}px`;button.style.top=`${panelBox.bottom-canvasBox.top+12}px`}
+function fitDetailPanel(){const panel=scene.querySelector('.planet-panel');if(!panel)return;panel.classList.remove('panel-compact','panel-dense');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-compact');if(panel.scrollHeight>panel.clientHeight+2)panel.classList.add('panel-dense');positionBackButton()}
+let panelObserver=null;
+function render(){orbitGeometry=null;panelObserver?.disconnect();scene.replaceChildren();document.body.classList.toggle('detail-active',selected>=0||craftTopic!==null);if(!ambient.childElementCount)addAmbientCraft();updateControls();updateCraftLabels();if(craftTopic)craftDetail();else if(selected<0)overview();else detail();const panel=scene.querySelector('.planet-panel');if(panel&&typeof ResizeObserver!=='undefined'){panelObserver=new ResizeObserver(()=>requestAnimationFrame(positionBackButton));panelObserver.observe(panel)}requestAnimationFrame(fitDetailPanel)}
 window.addEventListener('resize',()=>{orbitGeometry=null;updateProjectionScale();requestAnimationFrame(fitDetailPanel)});
 language.onchange=()=>{learningAudio=craftTopic?(craftSection===null?`craft-intro-${craftTopic}`:`craft-${craftTopic}-${craftSection}`):null;render();playAudio()};voice.onchange=playAudio;sound.onclick=()=>{narrationOn=!narrationOn;updateControls();if(narrationOn)playAudio();else stopAudio()};replay.onclick=()=>{if(!narrationOn){narrationOn=true;updateControls()}playAudio()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&craftTopic){closeCraft()}else if(e.key==='Escape'&&selected>=0){learningAudio=null;selected=-1;stopAudio();render()}else if(e.key==='ArrowRight'&&selected>=0&&!craftTopic){select((selected+1)%catalog.length)}else if(e.key==='ArrowLeft'&&selected>=0&&!craftTopic){select((selected+catalog.length-1)%catalog.length)}});
 let astronautX=null,astronautY=null,lastFrameTime=0,astronautLayout=null;

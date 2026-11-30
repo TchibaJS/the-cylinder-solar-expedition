@@ -21,7 +21,7 @@ body.detail-active .stars:after{background:radial-gradient(ellipse at center,tra
 .world:hover .globe,.world:focus-visible .globe{filter:brightness(1.25) drop-shadow(0 0 .45vw #78d8ff);transform:scale(1.08)}
 .world:hover .ring-system,.world:focus-visible .ring-system{filter:brightness(1.18);transform:scale(1.06)}
 .globe{display:block;position:relative;flex:none;width:var(--diameter);height:var(--diameter);border-radius:50%;overflow:hidden;background:#14202d;box-shadow:inset -.3vw -.2vw .9vw #000a,0 0 1.2vw var(--glow,#75a8dc55);transition:transform .3s,filter .3s}
-.globe:before{content:"";position:absolute;inset:0 auto 0 0;width:400%;height:100%;background-image:var(--texture);background-size:50% 100%;background-repeat:repeat-x;transform:translate3d(0,0,0);will-change:transform;animation:spinTexture 55s linear infinite}
+.globe:before{content:"";position:absolute;inset:0 auto 0 0;width:400%;height:100%;background-image:var(--texture);background-size:50% 100%;background-repeat:repeat-x;transform:translate3d(0,0,0);will-change:transform;animation:spinTexture var(--spin-period,55s) linear infinite;animation-delay:var(--spin-offset,0s)}
 .globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 31% 27%,#ffffff37,transparent 38%),linear-gradient(120deg,transparent 42%,#0008 75%,#000c);pointer-events:none}
 .ring-system{position:relative;display:block;flex:none;width:var(--diameter);height:var(--diameter);isolation:isolate;transition:transform .3s,filter .3s}
 .ring-system .globe{position:absolute;inset:0;z-index:1;width:100%;height:100%}
@@ -31,7 +31,7 @@ body.detail-active .stars:after{background:radial-gradient(ellipse at center,tra
 .ring-system.saturn{--ring-image:url('assets/SaturnRings.svg');--ring-tilt:-20deg}
 .ring-system.uranus{--ring-image:url('assets/UranusRings.svg');--ring-tilt:-69deg}
 .ring-system.uranus .ring-art{left:-45%;width:190%;opacity:.88}
-.focus-globe .globe:before{animation-duration:55s}
+.focus-globe .globe:before{animation-duration:var(--spin-period,55s)}
 .astronaut{position:absolute;z-index:0;left:0;top:0;width:4%;height:auto;pointer-events:none;filter:drop-shadow(0 0 .4vw #8acfff66);transform:translate3d(0,0,0);will-change:transform}
 body.preview .astronaut{width:clamp(68px,10vw,130px)}
 @keyframes spinTexture{to{transform:translate3d(-50%,0,0)}}
@@ -133,7 +133,8 @@ body.cylinder .astronaut{width:150px}
 body.preview.detail-active .astronaut{width:clamp(65px,7vw,105px);opacity:.68}
 body.cylinder.detail-active .astronaut{width:130px;opacity:.68}
 body.cylinder .focus-globe{left:43%;top:49%;width:52vh;height:52vh;transform:scaleX(var(--projection-x)) translate(-50%,-50%)}
-body.cylinder .planet-panel{left:51%;top:3%;width:900px;max-width:47vw;height:max-content;max-height:85%;padding:22px 28px;border-radius:10px;overflow-y:auto;transform:scaleX(var(--projection-x));transform-origin:left center}
+body.cylinder .planet-panel{left:47.4%;top:3%;width:900px;max-width:47vw;height:max-content;max-height:85%;padding:22px 28px;border-radius:10px;overflow-y:auto;transform:scaleX(var(--projection-x));transform-origin:left center}
+body.cylinder .focus-globe.ring-focus{width:40vh;height:40vh}
 body.cylinder .planet-panel h1{font-size:32px;margin:0 0 16px}
 body.cylinder .planet-panel p{font-size:22px;line-height:1.4;margin:12px 0}
 body.cylinder .planet-panel .facts{font-size:19px}
@@ -200,8 +201,8 @@ body.cylinder .planet-panel:before{margin:-22px 0 22px}
 .action.back{min-width:0;width:clamp(130px,8vw,220px);transform:translateX(-50%)}
 .action.back:hover,.action.back:focus-visible{transform:translate(-50%,-2px)}
 body.preview .back{left:69%;top:91%;width:152px;min-width:0;min-height:40px;padding:7px 12px}
-body.cylinder .back{left:51%;top:91%;width:220px;min-width:0;min-height:48px;transform:scaleX(var(--projection-x));transform-origin:left center}
-body.cylinder .back:hover,body.cylinder .back:focus-visible{transform:scaleX(var(--projection-x)) translateY(-2px)}
+body.cylinder .back{width:220px;min-width:0;min-height:48px;transform:translateX(-50%) scaleX(var(--projection-x));transform-origin:center center}
+body.cylinder .back:hover,body.cylinder .back:focus-visible{transform:translateX(-50%) scaleX(var(--projection-x)) translateY(-2px)}
 /* Match the overview typography and labels to the field guide. */
 .overview-heading{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.06em;color:#f8f2e7;text-shadow:0 3px 18px #000,0 0 28px #c9a66d40}
 .overview-sub{font-family:Arial,Helvetica,sans-serif;line-height:1.5;letter-spacing:.025em;color:#bad5e2;text-shadow:0 2px 10px #000}
