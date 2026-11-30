@@ -1,6 +1,6 @@
 # The Solar Expedition — cylinder web atlas
 
-**Current project release: v34 (30 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v34.html` and `The SolarExpedition_v34.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
+**Current project release: v35 (30 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v35.html` and `The SolarExpedition_v35.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
 
 ## What visitors can do
 
@@ -36,11 +36,13 @@ The Igloo WebView has been tested as a flat panorama at about **10876 × 999 pix
 
 **v34 music playback:** the ambient theme is included as `audio/ambient-loop.wav` and played by a browser audio element, as narration is. The page attempts automatic playback; if Igloo blocks it, the music icon or the first visitor interaction retries it. Narration lowers music volume. The website requests `music.js?v=34`.
 
+**v35 star field:** the bright white and blue star overlay from the earlier high-contrast version is restored above the original star image. The website requests `styles.css?v=35`. The roughly one-minute glitch reported on the physical cylinder remains unisolated; the v33 rotation timing change was not sufficient.
+
 ## Publish and refresh
 
-The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v34` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
+The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v35` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
 
-For an offline handoff, use `The SolarExpedition_v34.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
+For an offline handoff, use `The SolarExpedition_v35.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
 
 ## Main files and sources
 
