@@ -1,6 +1,6 @@
 # The Solar Expedition — cylinder web atlas
 
-**Current project release: v29 (23 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v29.html` and `The SolarExpedition_v29.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
+**Current project release: v30 (30 November 2026).** This folder holds the editable web source. In the local project workspace, the numbered offline release files, `The SolarExpedition_v30.html` and `The SolarExpedition_v30.zip`, are in `Cylinder/HTML`; they are not part of the GitHub Pages repository. The hosted copy lives in the separate `the-cylinder-solar-expedition` repository. The Hologram Box Capsule Edition is a separate project.
 
 ## What visitors can do
 
@@ -20,24 +20,26 @@ The Igloo WebView has been tested as a flat panorama at about **10876 × 999 pix
 
 **v26 performance work:** moon markers now use transforms during animation, dimmed background globes stop spinning, and the page uses smaller display copies of the original planet and star images. The original image files remain in `assets/`.
 
-**v27 colour work:** the cylinder uses a single 10876 × 999 star background with a consistent dark base instead of repeating the original two-to-one sky image. This addresses alternating dark-blue/light-blue bands seen with this project in the venue. Check the result on the actual cylinder; Igloo's projector and browser settings can still affect the final image.
+**v27 background trial:** a uniform-colour star background was tested on the cylinder, but it looked worse and has been removed.
 
 **v28 website layout fix:** the root GitHub Pages URL no longer forces cylinder mode on every visitor. The same plain URL selects the desktop or cylinder view from the actual viewport shape.
 
 **v29 cache fix:** the page requests `app.js?v=29`. GitHub Pages had published the v28 layout code, but an older cached script still made the live root URL look squeezed. Update this query version whenever `app.js` changes in a future release.
 
+**v30 background restoration:** the earlier tiled star background is back. The website requests `styles.css?v=30` so the restored image reaches browsers that cached the trial stylesheet. Update this query version whenever `styles.css` changes in a future release.
+
 ## Publish and refresh
 
-The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v29` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
+The hosted site is built from the **root of the `main` branch** of the separate `the-cylinder-solar-expedition` repository. After editing this source, copy the changed site files into that repository, commit and push from GitHub Desktop, wait for GitHub Pages to publish, then refresh the existing Igloo WebView at the plain URL above. If Igloo still shows older content, use a full reload or clear that WebView's cache. The GitHub repository contains the site source and does **not** contain a numbered `v30` HTML file; the current release number is recorded here and in the local workspace's `Cylinder/HTML/RELEASE.md`. The local `Cylinder/HTML/site/dist` directory is an older prototype, not the GitHub Pages source; do not publish it.
 
-For an offline handoff, use `The SolarExpedition_v29.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
+For an offline handoff, use `The SolarExpedition_v30.html` from the parent folder. It embeds visuals and narration in one file. The ZIP contains the editable source and supporting files. The source site needs its `assets`, `audio`, and `data` folders alongside `index.html`.
 
 ## Main files and sources
 
 - `index.html`, `styles.css`, `app.js`, `music.js`: page, layout, interaction, and generated ambient sound.
 - `data/catalogue.js`: **runtime** NASA-backed planet and moon catalogue. `data/catalogue.json` is now synchronized as an editable copy. After changing the runtime catalogue, run `sync_catalogue_json.py` from the parent `HTML` folder to refresh both JSON copies.
 - `data/craft_guides.js`, `data/craft_visuals.js`, `assets/craft/`: guide text, visual records, and images.
-- `assets/display/`: optimized planet textures plus `StarsCylinder.jpg` for the wide canvas. Original images remain in `assets/`.
+- `assets/display/`: optimized planet textures and the restored tiled `Stars.jpg` background. Original images remain in `assets/`.
 - `assets/moons/photos/`: 35 NASA-linked moon images in the runtime catalogue, including the mapped Earth Moon. Some source photographs have low native resolution; moons without a verified image use a neutral model.
 - `audio/narration/`: 1,467 narration clips. The hosted page requests clips as needed; the standalone HTML embeds them all.
 

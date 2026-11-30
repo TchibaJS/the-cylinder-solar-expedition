@@ -117,7 +117,7 @@ body.preview .moon-note{left:8%;top:92%;width:38%;font-size:clamp(10px,1vw,14px)
 body.preview #status{right:2%;bottom:2%;font-size:12px}
 /* Igloo's 10876 x 999 WebView is a panoramic canvas, not a 2:1 desktop screen. */
 body.cylinder #panorama{width:100vw;height:100vh}
-body.cylinder .stars{background-image:url('assets/display/StarsCylinder.jpg');background-size:100% 100%;background-repeat:no-repeat}
+body.cylinder .stars{background-size:auto 100%;background-repeat:repeat-x}
 body.cylinder .toolbar{left:1%;top:3%;gap:8px;padding:8px 10px;border-radius:8px}
 body.cylinder .toolbar label{font-size:16px;gap:6px}
 body.cylinder .toolbar select,body.cylinder .toolbar button,body.cylinder .action{font-size:20px;min-height:48px;padding:7px 12px;border-radius:6px}
